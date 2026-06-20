@@ -7,17 +7,12 @@ import { Database, ShieldAlert, Cpu } from 'lucide-react';
 
 function App() {
   const { refreshSchemaStructure } = useStorageStore();
-  const [viewMode, setViewMode] = useState('presenter'); // 'presenter' or 'stage'
+  const [viewMode] = useState(() => {
+    const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+    return params.get('view') === 'stage' ? 'stage' : 'presenter';
+  });
 
   useEffect(() => {
-    // Check url search parameters to determine view mode
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('view') === 'stage') {
-      setViewMode('stage');
-    } else {
-      setViewMode('presenter');
-    }
-
     // Refresh store from localStorage on mount
     refreshSchemaStructure();
   }, [refreshSchemaStructure]);

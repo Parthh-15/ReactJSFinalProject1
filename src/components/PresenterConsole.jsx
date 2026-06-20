@@ -1,14 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useStorageStore } from '../store/presentationStore';
-import { Play, RotateCcw, Monitor, Trash2, Eye, EyeOff, ChevronRight, ChevronLeft } from 'lucide-react';
+import { RotateCcw, Monitor, Trash2, Eye, EyeOff, ChevronRight, ChevronLeft } from 'lucide-react';
 
 export const PresenterConsole = () => {
   const {
     slides,
     currentSlideIndex,
-    currentBuildIndex,
-    elapsedSeconds,
-    timerMax,
     tickTimer,
     setLaserPointer,
     laserPointer

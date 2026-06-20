@@ -1,4 +1,3 @@
-import React from 'react';
 import { useStorageStore } from '../store/presentationStore';
 
 export const StageView = () => {
@@ -14,7 +13,7 @@ export const StageView = () => {
   if (!currentSlide) {
     return (
       <div className="w-screen h-screen flex flex-col items-center justify-center bg-black text-zinc-500 font-mono">
-        <div className="animate-pulse times-12">WAITING FOR PRESENTATION STATE...</div>
+        <div className="animate-pulse">WAITING FOR PRESENTATION STATE...</div>
       </div>
     );
   }
@@ -28,7 +27,7 @@ export const StageView = () => {
         {/* Top Header */}
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-zinc-500 uppercase tracking-widest text-xs font-mono times-12">
+            <h1 className="text-zinc-500 uppercase tracking-widest text-xs font-mono">
               Audience View // Stage Mode
             </h1>
             <h2 className="text-3xl font-extrabold text-white mt-2 tracking-tight">
@@ -40,8 +39,8 @@ export const StageView = () => {
           </div>
 
           <div className="bg-zinc-900 border border-zinc-800 rounded px-3 py-1 text-right">
-            <span className="text-zinc-500 text-[10px] uppercase font-mono block times-12">Slide Index</span>
-            <span className="text-emerald-400 font-bold text-sm times-12">
+            <span className="text-zinc-500 text-[10px] uppercase font-mono block">Slide Index</span>
+            <span className="text-emerald-400 font-bold text-sm">
               {currentSlideIndex + 1} / {slides.length}
             </span>
           </div>
@@ -77,32 +76,16 @@ export const StageView = () => {
 
           {/* SVG Vector Drawing Layer */}
           <div className="w-full h-full min-h-[300px] border border-zinc-900 bg-zinc-950/40 rounded-lg flex items-center justify-center p-4 relative overflow-hidden">
-            <SlideAssetViewport vectors={currentSlide.vectors} />
+            <SlideAssetViewport vectors={currentSlide.vectors} laserPointer={laserPointer} />
           </div>
 
         </div>
 
         {/* Bottom footer bar */}
         <div className="flex justify-between items-center text-zinc-600 text-xs font-mono border-t border-zinc-950 pt-4">
-          <span className="times-12">Dual-Screen Sync Engine // Secure Sandbox</span>
-          <span className="times-12">No Server Latency</span>
+          <span>Dual-Screen Sync Engine // Secure Sandbox</span>
+          <span>No Server Latency</span>
         </div>
-
-        {/* Virtual laser pointer rendering */}
-        {laserPointer && (
-          <div 
-            className="absolute rounded-full pointer-events-none bg-rose-500 shadow-[0_0_15px_10px_rgba(239,68,68,0.6)]"
-            style={{
-              width: '16px',
-              height: '16px',
-              left: `calc(12px + ${(laserPointer.x / 800) * (window.innerWidth - 24)}px)`,
-              top: `calc(12px + ${(laserPointer.y / 600) * (window.innerHeight - 24)}px)`,
-              transform: 'translate(-50%, -50%)',
-              transition: 'left 0.05s ease-out, top 0.05s ease-out',
-              zIndex: 9999
-            }}
-          />
-        )}
 
       </div>
     </div>
@@ -110,7 +93,7 @@ export const StageView = () => {
 };
 
 /* --- SLIDE ASSET VIEWPORT CANVAS --- */
-const SlideAssetViewport = ({ vectors = [] }) => {
+const SlideAssetViewport = ({ vectors = [], laserPointer = null }) => {
   return (
     <svg 
       viewBox="0 0 800 600" 
@@ -125,6 +108,16 @@ const SlideAssetViewport = ({ vectors = [] }) => {
           <stop offset="0%" stopColor="#818cf8" stopOpacity="0.4" />
           <stop offset="100%" stopColor="#818cf8" stopOpacity="0" />
         </radialGradient>
+        <filter id="laserGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="blur" />
+          <feComponentTransfer in="blur" result="boost">
+            <feFuncA type="linear" slope="2" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="boost" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
       {/* Outer bounds */}
@@ -212,6 +205,17 @@ const SlideAssetViewport = ({ vectors = [] }) => {
         }
         return null;
       })}
+
+      {/* Laser Pointer */}
+      {laserPointer && (
+        <circle 
+          cx={laserPointer.x} 
+          cy={laserPointer.y} 
+          r="8" 
+          fill="#f43f5e" 
+          filter="url(#laserGlow)"
+        />
+      )}
     </svg>
   );
 };

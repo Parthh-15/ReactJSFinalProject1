@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useStorageStore } from '../store/presentationStore';
 import { Terminal, Download, Upload, Cpu, Activity, LayoutGrid, HardDrive } from 'lucide-react';
 

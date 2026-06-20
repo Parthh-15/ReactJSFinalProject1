@@ -38,23 +38,23 @@ body {
   background: #4e4e5a;
 }
 
-/* Strict Times New Roman 12pt Typography Constraint class */
+/* Strict UI Typography Constraint class */
 .times-12 {
-  font-family: 'Times New Roman', Times, 'TimesNewRoman', Georgia, serif !important;
-  font-size: 12pt !important;
-  font-weight: normal;
-  letter-spacing: normal;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
   text-transform: none;
 }
 
 /* Specific styling for data cell contents, buttons and percentages */
 table th.times-12 {
-  font-weight: bold !important;
+  font-weight: 600 !important;
 }
 
 input.times-12, button.times-12, textarea.times-12 {
-  font-family: 'Times New Roman', Times, 'TimesNewRoman', Georgia, serif !important;
-  font-size: 12pt !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 0.875rem !important;
 }
 
 /* Flexbox and Layout Utilities in Vanilla CSS */
@@ -137,37 +137,79 @@ input.times-12, button.times-12, textarea.times-12 {
 .overflow-visible { overflow: visible; }
 .overflow-auto { overflow: auto; }
 
-/* Named background colors (replacing invalid arbitrary bracket syntax) */
-.bg-emerald-600 { background-color: #059669; }
-.bg-emerald-600:hover { background-color: #059669ee; }
-.bg-blue-600 { background-color: #2563eb; }
-.bg-rose-700 { background-color: #be123c; }
-.bg-zinc-700 { background-color: #3f3f46; }
-.bg-zinc-800 { background-color: #27272a; }
-.bg-zinc-850 { background-color: #202023; }
+/* Named background colors */
+.bg-emerald-600 {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+.bg-emerald-600:hover {
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  transform: translateY(-1px);
+}
+.bg-blue-600 {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+.bg-rose-700 {
+  background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%) !important;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.15);
+}
+.bg-rose-700:hover {
+  background: linear-gradient(135deg, #fb7185 0%, #be123c 100%) !important;
+  box-shadow: 0 4px 16px rgba(244, 63, 94, 0.3);
+  transform: translateY(-1px);
+}
+.bg-zinc-700 {
+  background-color: #27272a !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bg-zinc-700:hover {
+  background-color: #3f3f46 !important;
+  transform: translateY(-1px);
+}
+.bg-zinc-800 {
+  background-color: #1f1f23 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.bg-zinc-800:hover {
+  background-color: #27272a !important;
+  transform: translateY(-1px);
+}
+.bg-zinc-850 { background-color: #111115 !important; }
 
-/* Custom background color aliases (replacing Tailwind arbitrary value syntax) */
-.bg-app-surface { background-color: #1e1e24; }
-.bg-app-base { background-color: #141417; }
-.bg-app-panel { background-color: #23232a; }
-.bg-app-sidebar { background-color: #1a1a20; }
-.bg-app-header { background-color: #101014; }
-.bg-app-bar { background-color: #16161b; }
-.bg-app-dark { background-color: #0c0c0e; }
-.bg-app-terminal { background-color: #121216; }
-.bg-app-hover { background-color: #1b1b21; }
-.bg-modal { background-color: rgba(0, 0, 0, 0.6); }
+/* Custom background color aliases */
+.bg-app-surface { background-color: #121217 !important; }
+.bg-app-base { background-color: #0b0b0f !important; }
+.bg-app-panel {
+  background-color: #121217 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.bg-app-sidebar { background-color: #0e0e12 !important; }
+.bg-app-header {
+  background-color: #07070a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+.bg-app-bar { background-color: #0b0b0e !important; }
+.bg-app-dark { background-color: #060608 !important; }
+.bg-app-terminal {
+  background-color: #09090c !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+.bg-app-hover { background-color: #1b1b21 !important; }
+.bg-modal { background-color: rgba(0, 0, 0, 0.6) !important; }
 
 /* Named border colors */
-.border { border: 1px solid #2e2e38; }
-.border-b { border-bottom: 1px solid #2e2e38; }
-.border-r { border-right: 1px solid #2e2e38; }
-.border-t { border-top: 1px solid #2e2e38; }
-.border-l { border-left: 1px solid #2e2e38; }
-.border-app-panel { border-color: #23232a; }
-.border-modal { border-color: #3e3e4a; }
-.border-terminal { border-color: #18181f; }
-.border-emerald-800 { border-color: #065f46; }
+.border { border: 1px solid rgba(255, 255, 255, 0.06); }
+.border-b { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.border-r { border-right: 1px solid rgba(255, 255, 255, 0.06); }
+.border-t { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.border-l { border-left: 1px solid rgba(255, 255, 255, 0.06); }
+.border-app-panel { border-color: rgba(255, 255, 255, 0.06); }
+.border-modal { border-color: rgba(255, 255, 255, 0.12); }
+.border-terminal { border-color: rgba(255, 255, 255, 0.04); }
+.border-emerald-800 { border-color: rgba(16, 185, 129, 0.3); }
 
 .text-white { color: #ffffff; }
 .text-emerald-400 { color: #34d399; }
